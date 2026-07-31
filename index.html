@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JalakDent – Ihre Zahnarztpraxis</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Raleway:wght@300;400;700&display=swap');
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0a0a0f;
+    --dark2: #12121a;
+    --dark3: #1a1a2e;
+  }
+
+  * { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--dark);
+    color: #e0e0e0;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; }
+
+  /* ── Animated Background Canvas ── */
+  #bgCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .layer { position: relative; z-index: 1; }
+
+  /* ── Gold gradient text ── */
+  .gold-text {
+    background: linear-gradient(135deg, #c9a84c, #f0d070, #c9a84c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Glassmorphism card ── */
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(201,168,76,0.2);
+    transition: all 0.4s ease;
+  }
+  .glass:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(201,168,76,0.15);
+  }
+
+  /* ── Nav ── */
+  nav {
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-link {
+    position: relative;
+    color: #bbb;
+    transition: color 0.3s;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-link:hover { color: var(--gold-light); }
+  .nav-link:hover::after { width: 100%; }
+
+  /* ── Hero ── */
+  .hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* ── 3D Tooth SVG animation ── */
+  .tooth-3d {
+    animation: floatTooth 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.6));
+  }
+  @keyframes floatTooth {
+    0%,100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-20px) rotateY(10deg); }
+  }
+
+  /* ── Pulse ring ── */
+  .pulse-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.3);
+    animation: pulseRing 3s ease-out infinite;
+  }
+  @keyframes pulseRing {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  /* ── Section title line ── */
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 12px auto 0;
+  }
+
+  /* ── CTA Button ── */
+  .btn-gold {
+    background: linear-gradient(135deg, #c9a84c, #e8c97a);
+    color: #0a0a0f;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+  .btn-gold:hover::before { left: 100%; }
+  .btn-gold:hover { box-shadow: 0 0 30px rgba(201,168,76,0.5); transform: scale(1.05); }
+
+  .btn-outline {
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    background: var(--gold);
+    color: #0a0a0f;
+    box-shadow: 0 0 30px rgba(201,168,76,0.4);
+  }
+
+  /* ── Counter animation ── */
+  .counter { font-family: 'Montserrat', sans-serif; }
+
+  /* ── Team card ── */
+  .team-img {
+    border: 3px solid transparent;
+    background: linear-gradient(var(--dark3),var(--dark3)) padding-box,
+                linear-gradient(135deg,#c9a84c,#1a1a2e) border-box;
+    transition: all 0.4s;
+  }
+  .team-img:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(201,168,76,0.3); }
+
+  /* ── Timeline ── */
+  .timeline-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 15px rgba(201,168,76,0.7);
+    flex-shrink: 0;
+  }
+
+  /* ── Form inputs ── */
+  .form-input {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: #e0e0e0;
+    transition: all 0.3s;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.07);
+    box-shadow: 0 0 20px rgba(201,168,76,0.15);
+  }
+  .form-input::placeholder { color: #666; }
+
+  /* ── Scroll indicator ── */
+  .scroll-indicator {
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+
+  /* ── Mobile menu ── */
+  #mobileMenu { transition: all 0.3s ease; }
+
+  /* ── Fade-in on scroll ── */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── Particle dots ── */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.4;
+    animation: particleFloat linear infinite;
+  }
+  @keyframes particleFloat {
+    0% { transform: translateY(0) translateX(0); opacity: 0.4; }
+    50% { opacity: 0.1; }
+    100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ ANIMATED BG CANVAS ═══════════════ -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ═══════════════ NAVIGATION ═══════════════ -->
+<nav class="fixed top-0 w-full z-50 layer">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3">
+      <div class="relative">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-700 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 fill-black">
+            <path d="M12 2C9 2 6 4 6 7c0 2 1 4 2 6l1 7h2l1-5 1 5h2l1-7c1-2 2-4 2-6 0-3-3-5-6-5z"/>
+          </svg>
+        </div>
+        <div class="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-ping"></div>
+      </div>
+      <span class="text-xl font-black tracking-widest gold-text">JALAKDENT</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#home" class="nav-link text-sm font-semibold tracking-wider uppercase">Home</a>
+      <a href="#leistungen" class="nav-link text-sm font-semibold tracking-wider uppercase">Leistungen</a>
+      <a href="#ueber" class="nav-link text-sm font-semibold tracking-wider uppercase">Über uns</a>
+      <a href="#team" class="nav-link text-sm font-semibold tracking-wider uppercase">Team</a>
+      <a href="#kontakt" class="nav-link text-sm font-semibold tracking-wider uppercase">Kontakt</a>
+      <a href="#kontakt" class="btn-gold px-5 py-2 rounded-full text-sm">Termin buchen</a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="menuBtn" class="md:hidden text-yellow-400 focus:outline-none">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-3 bg-black/90">
+    <a href="#home" class="nav-link py-2 border-b border-yellow-900/30">Home</a>
+    <a href="#leistungen" class="nav-link py-2 border-b border-yellow-900/30">Leistungen</a>
+    <a href="#ueber" class="nav-link py-2 border-b border-yellow-900/30">Über uns</a>
+    <a href="#team" class="nav-link py-2 border-b border-yellow-900/30">Team</a>
+    <a href="#kontakt" class="nav-link py-2">Kontakt</a>
+    <a href="#kontakt" class="btn-gold px-5 py-2 rounded-full text-sm text-center mt-2">Termin buchen</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="home" class="hero-section layer">
+  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center pt-20">
+    <!-- Text -->
+    <div class="text-center md:text-left">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/40 text-yellow-400 text-xs font-semibold tracking-widest uppercase mb-6 bg-yellow-400/5">
+        ✦ Ihre Praxis für Gesundheit & Ästhetik
+      </div>
+      <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+        Ihr <span class="gold-text">Strahlen</span>des<br>Lächeln<br>
+        <span class="text-3xl md:text-4xl font-light text-gray-400">verdient das Beste</span>
+      </h1>
+      <p class="text-gray-400 text-lg mb-8 leading-relaxed max-w-lg">
+        Bei <strong class="text-yellow-400">JalakDent</strong> verbinden wir modernste Zahntechnik mit einfühlsamer Patientenbetreuung. Für ein Lächeln, das begeistert.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+        <a href="#kontakt" class="btn-gold px-8 py-4 rounded-full text-sm font-bold tracking-widest uppercase">
+          ✦ Termin vereinbaren
+        </a>
+        <a href="#leistungen" class="btn-outline px-8 py-4 rounded-full text-sm font-bold tracking-widest uppercase">
+          Leistungen entdecken
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="flex gap-8 mt-12 justify-center md:justify-start">
+        <div class="text-center">
+          <div class="counter text-3xl font-black gold-text" data-target="15">0</div>
+          <div class="text-xs text-gray-500 mt-1">Jahre Erfahrung</div>
+        </div>
+        <div class="w-px bg-yellow-800/40"></div>
+        <div class="text-center">
+          <div class="counter text-3xl font-black gold-text" data-target="5000">0</div>
+          <div class="text-xs text-gray-500 mt-1">Zufriedene Patienten</div>
+        </div>
+        <div class="w-px bg-yellow-800/40"></div>
+        <div class="text-center">
+          <div class="counter text-3xl font-black gold-text" data-target="98">0</div>
+          <div class="text-xs text-gray-500 mt-1">% Weiterempfehlung</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Tooth Visual -->
+    <div class="flex items-center justify-center relative">
+      <!-- Pulse rings -->
+      <div class="pulse-ring w-64 h-64 absolute" style="animation-delay:0s"></div>
+      <div class="pulse-ring w-64 h-64 absolute" style="animation-delay:1s"></div>
+      <div class="pulse-ring w-64 h-64 absolute" style="animation-delay:2s"></div>
+
+      <div class="tooth-3d relative z-10">
+        <svg viewBox="0 0 200 250" class="w-64 h-64 md:w-80 md:h-80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="toothGrad" cx="40%" cy="30%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="40%" stop-color="#e8dcc8"/>
+              <stop offset="100%" stop-color="#b8a882"/>
+            </radialGradient>
+            <radialGradient id="toothGrad2" cx="60%" cy="60%">
+              <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Tooth body -->
+          <path d="M100 20 C60 20 35 45 35 75 C35 95 42 115 48 135 C54 158 58 180 65 200 C68 210 75 215 85 210 C92 206 95 195 100 185 C105 195 108 206 115 210 C125 215 132 210 135 200 C142 180 146 158 152 135 C158 115 165 95 165 75 C165 45 140 20 100 20Z"
+            fill="url(#toothGrad)" filter="url(#glow)" stroke="#c9a84c" stroke-width="1.5" stroke-opacity="0.6"/>
+          <!-- Highlight -->
+          <path d="M75 35 C65 45 60 60 62 75 C64 85 70 80 74 70 C78 58 82 45 90 38 C82 34 78 32 75 35Z"
+            fill="white" opacity="0.5"/>
+          <!-- Gold shimmer overlay -->
+          <path d="M100 20 C60 20 35 45 35 75 C35 95 42 115 48 135 C54 158 58 180 65 200 C68 210 75 215 85 210 C92 206 95 195 100 185 C105 195 108 206 115 210 C125 215 132 210 135 200 C142 180 146 158 152 135 C158 115 165 95 165 75 C165 45 140 20 100 20Z"
+            fill="url(#toothGrad2)"/>
+          <!-- Cross detail -->
+          <line x1="100" y1="20" x2="100" y2="185" stroke="#c9a84c" stroke-width="0.5" stroke-opacity="0.3"/>
+          <line x1="35" y1="90" x2="165" y2="90" stroke="#c9a84c" stroke-width="0.5" stroke-opacity="0.3"/>
+          <!-- Sparkles -->
+          <circle cx="50" cy="50" r="3" fill="#c9a84c" opacity="0.8">
+            <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="155" cy="65" r="2" fill="#f0d070" opacity="0.8">
+            <animate attributeName="opacity" values="0.8;0;0.8" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
+          </circle>
+          <circle cx="80" cy="25" r="2" fill="#c9a84c" opacity="0.6">
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite" begin="1s"/>
+          </circle>
+        </svg>
+      </div>
+
+      <!-- Floating badges -->
+      <div class="absolute top-4 right-0 glass rounded-xl px-3 py-2 text-xs text-yellow-400 font-semibold animate-bounce" style="animation-duration:3s">
+        🦷 Schmerzfrei
+      </div>
+      <div class="absolute bottom-8 left-0 glass rounded-xl px-3 py-2 text-xs text-yellow-400 font-semibold animate-bounce" style="animation-duration:2.5s">
+        ✨ Premium Ästhetik
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════ LEISTUNGEN ═══════════════ -->
+<section id="leistungen" class="py-24 layer">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16 fade-in">
+      <div class="inline-block px-4 py-1 rounded-full border border-yellow-600/40 text-yellow-400 text-xs tracking-widest uppercase mb-4 bg-yellow-400/5">Unser Angebot</div>
+      <h2 class="text-4xl md:text-5xl font-black section-title">Unsere <span class="gold-text">Leistungen</span></h2>
+      <p class="text-gray-400 mt-6 max-w-2xl mx-auto">Von der Vorsorge bis zur ästhetischen Behandlung – wir bieten Ihnen ein vollständiges Spektrum moderner Zahnmedizin.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Service Card Template -->
+      <div class="glass rounded-2xl p-6 fade-in">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-600/20 to-yellow-400/5 flex items-center justify-center mb-4 border border-yellow-600/20">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none
